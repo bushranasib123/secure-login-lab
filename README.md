@@ -1,6 +1,6 @@
 # Secure Login Lab (Security Demo)
 
-Web Engineering Semester Mini Project. Plain PHP + MySQL (mysqli), no frameworks, no CSS.
+Web Engineering Semester Mini Project.
 It shows common web attacks next to their defenses.
 
 **Run it only on your own computer (localhost). The "vulnerable" pages are unsafe on purpose.**
@@ -33,7 +33,7 @@ Test accounts: `admin / admin123` and `student / student123`.
 | `xss_vulnerable.php` / `xss_secure.php` | Comments page without / with `htmlspecialchars()` |
 | `logout.php` | Ends the session |
 
-## Demo script (what to show in the presentation)
+## Demo script
 
 ### 1. SQL injection
 1. Open **Vulnerable login**. Username `admin' #`, any password. You are logged in without the password.
@@ -61,38 +61,6 @@ is still the standard defense.
 1. On **Secure login** enter `student` with a wrong password 3 times.
 2. The 3rd time the account is locked for 60 seconds. Even the correct password is refused.
 3. After a minute, the correct password works again.
-
-## Viva questions and short answers
-
-**Why hash passwords instead of storing them as plain text?**
-If the database leaks, attackers get hashes, not real passwords. A hash cannot be turned back into the password.
-
-**Why use `password_hash()` and not md5?**
-`password_hash()` is slow on purpose and adds a random salt, which makes guessing very expensive. md5 is fast and easy to crack.
-
-**How do prepared statements stop SQL injection?**
-The SQL and the data are sent separately. The input is always treated as data, never as part of the SQL.
-
-**What does `htmlspecialchars()` do?**
-It changes characters like `<` and `>` into harmless text (`&lt;` `&gt;`), so the browser shows a script instead of running it.
-
-**What is CSRF?**
-A bad website makes your browser send a request to a site where you are logged in. The site cannot tell it was not you.
-
-**How does a CSRF token help?**
-Each form has a secret random value. The server checks it. A bad website cannot know the value, so its request fails.
-
-**How does the lockout work?**
-`failed_attempts` counts wrong passwords. At 3, `locked_until` is set to one minute later and logins are refused until then.
-
-**A weakness of this lockout?**
-It locks per account, so someone can lock out another user on purpose. A real site could also limit by IP address.
-
-**Why the same error message for a wrong username and a wrong password?**
-So attackers cannot find out which usernames exist.
-
-**Why `session_regenerate_id()` after login?**
-It gives a new session id, which prevents session fixation.
 
 ## Things this project does NOT do (limits)
 - No registration page, no HTTPS, no "forgot password".
