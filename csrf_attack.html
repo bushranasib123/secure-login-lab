@@ -1,0 +1,22 @@
+<!-- csrf_attack.html
+     This plays the role of an EVIL website.
+     Open it in the same browser where you are logged in to the dashboard.
+     Each button sends a hidden request that tries to set the password to "hacked123".
+     (A real attacker would host this on a different website.) -->
+
+<h1>You won a free prize!</h1>
+<p>(This is a fake attacker page for the CSRF demo.)</p>
+
+<h3>Attack 1: against the page WITHOUT a token</h3>
+<form method="post" action="change_password_vulnerable.php">
+    <input type="hidden" name="new_password" value="hacked123">
+    <input type="submit" value="Click to claim your prize!">
+</form>
+
+<h3>Attack 2: against the page WITH a token</h3>
+<form method="post" action="change_password_secure.php">
+    <!-- The attacker does not know the real token, so this guess is wrong -->
+    <input type="hidden" name="csrf_token" value="guessed-token">
+    <input type="hidden" name="new_password" value="hacked123">
+    <input type="submit" value="Click to claim your second prize!">
+</form>
